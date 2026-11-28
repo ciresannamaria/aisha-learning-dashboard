@@ -755,6 +755,19 @@ function MyFeelings({ markCompleted }) {
         {question:"When might you feel proud?",options:["You keep practicing and learn something new","You give up before trying","You laugh when someone makes a mistake"],correct:0,why:"Trying hard and learning something new can make you feel proud."},
         {question:"What is a kind thing to remember about feeling proud?",options:["You can feel proud of your effort, not only winning","You should only feel proud when you are the best","You must never make mistakes"],correct:0,why:"Effort, practice, and progress are all good reasons to feel proud."}
       ]
+    },
+    {
+      id:"disappointed",
+      emoji:"😞",
+      name:"Disappointed",
+      german:"Enttäuscht",
+      intro:"Disappointed is a feeling you might have when something does not happen the way you hoped.",
+      clues:"You may feel down, sigh, become quiet, or need a little time to feel better.",
+      example:"You were looking forward to playing outside, but it starts raining.",
+      questions:[
+        {question:"When might you feel disappointed?",options:["A plan you were excited about gets cancelled","You get a lovely surprise","You finish a game you enjoyed"],correct:0,why:"When something you hoped for does not happen, you might feel disappointed."},
+        {question:"What could help when you feel disappointed?",options:["Talk about it and think of another plan","Pretend you are not allowed to feel anything","Blame yourself for everything"],correct:0,why:"It can help to name the feeling, talk to someone you trust, and see what you can do next."}
+      ]
     }
   ];
   const current=lessons.find(item=>item.id===openFeeling);
