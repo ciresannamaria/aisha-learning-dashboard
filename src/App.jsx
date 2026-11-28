@@ -177,7 +177,7 @@ function App() {
           {active === "school" && <School />}
           {active === "edugames" && <EduGames />}
           {active === "books" && <Books onVideoBooks={() => openSection("video-books")} />}
-          {active === "video-books" && <VideoBooks onBack={() => openSection("books")} />}
+          {active === "video-books" && <VideoBooks onBack={() => openSection("books")} onMarkWatched={(book) => setProgress(old => old.completed.includes(`video-book-${book.id}`) ? old : ({ ...addStars(old, 1, `Video Books · watched ${book.title}`), completed: [...old.completed, `video-book-${book.id}`] }))} />}
           {active === "achievements" && <MyAchievements />}
           {active === "future" && <FutureWorld markCompleted={markCompleted} />}
           {active === "food" && <Food markCompleted={markCompleted} awardFoodQuizStars={awardFoodQuizStars} />}
@@ -544,7 +544,7 @@ function Books({ onVideoBooks }) {
   </>;
 }
 
-function VideoBooks({ onBack }) {
+function VideoBooks({ onBack, onMarkWatched }) {
   const books = [
     { id:"robots",group:"Early Years",range:"Stories for Nursery and Reception",color:"#f5c84c",emoji:"🤖",title:"Robots, Robots Everywhere",author:"By Sue Fliess · Illustrated by Bob Staake",description:"A lively story full of robots helping with everyday tasks, inviting children to imagine what robots can do and how they might help us.",video:"wu9AHYjnrsk" },
     { id:"dot",group:"Early Years",range:"Stories for Nursery and Reception",color:"#f5c84c",emoji:"💗",title:"Dot",author:"By Randi Zuckerberg",description:"Dot loves technology, but discovers the joy of balancing screen time with outdoor play, creativity and real-world experiences.",video:"2epEd2tR1-g" },
@@ -564,9 +564,11 @@ function VideoBooks({ onBack }) {
   useEffect(() => {
     localStorage.setItem("aisha-video-books-watched", JSON.stringify(watchedBooks));
   }, [watchedBooks]);
-  const toggleWatched = (id) => setWatchedBooks(old =>
-    old.includes(id) ? old.filter(item => item !== id) : [...old, id]
-  );
+  const toggleWatched = (book) => {
+    const alreadyWatched = watchedBooks.includes(book.id);
+    if (!alreadyWatched) onMarkWatched?.(book);
+    setWatchedBooks(old => alreadyWatched ? old.filter(item => item !== book.id) : [...old, book.id]);
+  };
 
   return <>
     <div style={{display:"flex",alignItems:"center",gap:".8rem",marginBottom:"1.25rem"}}>
@@ -590,7 +592,7 @@ function VideoBooks({ onBack }) {
           <iframe src={`https://www.youtube-nocookie.com/embed/${book.video}?rel=0`} title={book.title} loading="lazy" referrerPolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen style={{position:"absolute",inset:0,width:"100%",height:"100%",border:0}} />
         </div>
         <div><h2 style={{margin:"0 0 .25rem"}}>{book.title}</h2>{book.author&&<p style={{margin:"0 0 .55rem",fontSize:".9rem",fontWeight:600}}>{book.author}</p>}<p style={{margin:0,lineHeight:1.55}}>{book.description}</p></div>
-          <button type="button" className={`video-book-toggle ${isWatched ? "watched" : ""}`} onClick={() => toggleWatched(book.id)} aria-pressed={isWatched}>
+          <button type="button" className={`video-book-toggle ${isWatched ? "watched" : ""}`} onClick={() => toggleWatched(book)} aria-pressed={isWatched}>
             {isWatched ? "✓ Watched" : "＋ Mark as watched"}
           </button>
         </section>;
