@@ -564,3 +564,15 @@ button{cursor:pointer}
 .card-emoji{font-size:27px;margin-bottom:8px}
 .card-title{font-size:14px}
 @media (max-width: 900px){.adventure-card{min-height:120px;padding:13px}}
+
+
+/* Video Books: child-friendly watched tracking */
+.video-books-progress{display:flex;align-items:center;gap:14px;max-width:520px;margin:0 0 18px;padding:12px 15px;border:1px solid #e6eadf;border-radius:13px;background:#f8fbf5;color:#61764f;font-size:13px;font-weight:700}
+.video-books-progress-track{height:9px;flex:1;min-width:70px;overflow:hidden;border-radius:99px;background:#e6eadf}
+.video-books-progress-track span{display:block;height:100%;border-radius:inherit;background:#83b878;transition:width .25s ease}
+.video-book-card{transition:opacity .2s,border-color .2s}
+.video-book-card.is-watched{border-color:#c9dfc2;background:#fbfdf9}
+.video-book-toggle{width:100%;padding:11px 14px;border:1px solid #cfc4dc;border-radius:12px;background:#faf7fd;color:#70568f;font:inherit;font-size:13px;font-weight:700;cursor:pointer;transition:background .2s,border-color .2s}
+.video-book-toggle:hover{background:#f2edf8}
+.video-book-toggle.watched{border-color:#b9d4ad;background:#edf6e9;color:#4f7c45}
+@media(max-width:600px){.video-books-progress{align-items:flex-start;flex-direction:column;gap:8px}.video-books-progress-track{width:100%;flex:none}}
