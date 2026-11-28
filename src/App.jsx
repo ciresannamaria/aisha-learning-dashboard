@@ -792,6 +792,20 @@ function MyFeelings({ markCompleted }) {
         {question:"What could help when you feel disappointed?",options:["Talk about it and think of another plan","Pretend you are not allowed to feel anything","Blame yourself for everything"],correct:0,why:"It can help to name the feeling, talk to someone you trust, and see what you can do next."}
       ]
     }
+    ,
+    {
+      id:"frustrated",
+      emoji:"😣",
+      name:"Frustrated",
+      german:"Frustriert",
+      intro:"Frustration is a feeling you might have when something is difficult or keeps going wrong, even though you are trying.",
+      clues:"You may frown, sigh, feel tense, or want to stop what you are doing.",
+      example:"You are trying to build a LEGO model, but the pieces keep falling apart.",
+      questions:[
+        {question:"When might you feel frustrated?",options:["When a puzzle is tricky and you cannot find the next piece","When someone helps you with a task","When you finish a game you enjoy"],correct:0,why:"A difficult task can feel frustrating, especially when you are trying hard."},
+        {question:"What could you do when you feel frustrated?",options:["Take a slow breath, have a short break, and try again or ask for help","Throw everything across the room","Tell yourself you can never do it"],correct:0,why:"A pause can help your body calm down. Then you can try a different way or ask someone for help."}
+      ]
+    }
   ];
   const current=lessons.find(item=>item.id===openFeeling);
   function openCard(item) {
