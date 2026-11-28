@@ -794,16 +794,16 @@ function MyFeelings({ markCompleted }) {
     }
     ,
     {
-      id:"frustrated",
-      emoji:"😣",
-      name:"Frustrated",
-      german:"Frustriert",
-      intro:"Frustration is a feeling you might have when something is difficult or keeps going wrong, even though you are trying.",
-      clues:"You may frown, sigh, feel tense, or want to stop what you are doing.",
-      example:"You are trying to build a LEGO model, but the pieces keep falling apart.",
+      id:"content",
+      emoji:"😌",
+      name:"Content",
+      german:"Zufrieden",
+      intro:"Feeling content means feeling peaceful and satisfied with how things are. You do not need anything more right now.",
+      clues:"You may feel calm, relaxed, comfortable, and quietly happy.",
+      example:"You have had a lovely day, you are cosy at home, and you feel happy with this moment.",
       questions:[
-        {question:"When might you feel frustrated?",options:["When a puzzle is tricky and you cannot find the next piece","When someone helps you with a task","When you finish a game you enjoy"],correct:0,why:"A difficult task can feel frustrating, especially when you are trying hard."},
-        {question:"What could you do when you feel frustrated?",options:["Take a slow breath, have a short break, and try again or ask for help","Throw everything across the room","Tell yourself you can never do it"],correct:0,why:"A pause can help your body calm down. Then you can try a different way or ask someone for help."}
+        {question:"When might you feel content?",options:["Relaxing with a favourite book after a lovely day","When something you hoped for goes wrong","When you are worried about a test"],correct:0,why:"Enjoying a peaceful moment and feeling that things are just right can make you feel content."},
+        {question:"How might feeling content be different from feeling excited?",options:["Content feels calm and settled, while excited often feels energetic","Content always means feeling bored","There is no difference at all"],correct:0,why:"Contentment is usually calm and peaceful, while excitement often comes with lots of energy."}
       ]
     }
   ];
