@@ -165,9 +165,11 @@ function App() {
       <div className="layout">
         <aside className="sidebar" aria-label="Main navigation">
           <p className="nav-caption">MY WORLD</p>
-          <button className={`nav-button ${active === "home" ? "active" : ""}`} onClick={() => openSection("home")}>
-            <span>🏡</span><span className="nav-label">Home</span>
-          </button>
+          {sections.map((section) => (
+            <button key={section.id} className={`nav-button ${active === section.id ? "active" : ""}`} onClick={() => openSection(section.id)}>
+              <span>{section.icon}</span><span className="nav-label">{section.label}</span>
+            </button>
+          ))}
         </aside>
 
         <main className="main-content">
