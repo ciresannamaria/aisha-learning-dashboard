@@ -630,6 +630,13 @@ function FutureWorld({ markCompleted }) {
       ["What skills help?","Creativity, teamwork, organization, careful measuring and curiosity about food."],
       ["Try it!","Invent a new dish. Draw it and choose three ingredients you would use."]
     ]}
+    ,
+    {id:"biologist",emoji:"🧑‍🔬",title:"Biologist",category:"Science & Nature",art:"doctor",sections:[
+      ["What does a biologist do?","Biologists study living things, such as animals, plants, tiny organisms and how they live."],
+      ["Where do biologists work?","They may work in laboratories, nature reserves, museums, universities or outdoors in forests and oceans."],
+      ["What skills help?","Curiosity, careful observation, patience, asking questions and looking closely at evidence."],
+      ["Try it!","Choose a plant or small animal near your home. Observe it carefully, draw it and write three things you notice."]
+    ]}
   ];
   return <>
     <PageHeading eyebrow="EXPLORE THE WORLD OF WORK" title="Professions" subtitle="Discover jobs and what you might enjoy." emoji="🌍" />
@@ -820,6 +827,7 @@ function Food() {
   const [carrotOpen, setCarrotOpen] = useState(false);
   const [broccoliOpen, setBroccoliOpen] = useState(false);
   const [avocadoOpen, setAvocadoOpen] = useState(false);
+  const [salmonOpen, setSalmonOpen] = useState(false);
   return <>
     <PageHeading eyebrow="FOOD" title="Eat a rainbow!" subtitle="Discover one ingredient at a time and learn how it helps your body." emoji="🌈" />
     <section className="panel" style={{display:"grid",gap:"1rem",marginBottom:"1.25rem"}}>
@@ -881,6 +889,27 @@ function Food() {
             <p><b>Potassium:</b> Helps your muscles and nerves work properly.</p>
             <p><b>Folate (vitamin B9):</b> Helps your body make healthy new cells.</p>
             <p><b>Did you know?</b> Avocados are fruits, even though we often eat them like vegetables!</p>
+          </div>
+          <small>Tap to turn back ↶</small>
+        </>}
+      </button>
+    </section>
+    <section className="panel" style={{display:"grid",gap:"1rem",marginBottom:"1.25rem"}}>
+      <div className="panel-heading"><div><p className="eyebrow">THIS WEEK'S INGREDIENT</p><h2>🐟 Meet the salmon!</h2></div><span className="small-tag">WEEK 4</span></div>
+      <button type="button" onClick={()=>setSalmonOpen(value=>!value)} aria-pressed={salmonOpen} style={{width:"100%",maxWidth:"430px",minHeight:"260px",margin:"0 auto",padding:"1.4rem",border:"1px solid var(--border-color, #e5e7eb)",borderRadius:"18px",background:salmonOpen?"#edf7fb":"#f2f9fc",color:"#294653",display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",gap:".8rem",textAlign:"center",cursor:"pointer",boxShadow:"0 4px 14px rgba(30,70,90,.07)"}}>
+        {!salmonOpen ? <>
+          <span role="img" aria-label="Salmon" style={{fontSize:"5.5rem",lineHeight:1}}>🐟</span>
+          <strong style={{fontSize:"1.5rem"}}>Salmon</strong>
+          <span style={{fontWeight:700}}>Helps your brain, muscles and body grow 🧠💪</span>
+          <small>Tap to discover what's inside ↻</small>
+        </> : <>
+          <strong style={{fontSize:"1.3rem"}}>What's inside salmon?</strong>
+          <div style={{textAlign:"left",width:"100%",lineHeight:1.55,fontSize:".94rem"}}>
+            <p><b>Protein:</b> Helps your body grow and repair muscles and other tissues.</p>
+            <p><b>Omega-3 fats:</b> Help your brain, eyes and heart stay healthy.</p>
+            <p><b>Vitamin D:</b> Helps your body use calcium and supports healthy bones.</p>
+            <p><b>Vitamin B12:</b> Helps your body make red blood cells and keep your nerves working.</p>
+            <p><b>Did you know?</b> Salmon are fish that are born in freshwater, spend part of their lives in the sea, and often return to freshwater rivers to lay their eggs.</p>
           </div>
           <small>Tap to turn back ↶</small>
         </>}
