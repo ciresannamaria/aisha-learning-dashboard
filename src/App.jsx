@@ -557,14 +557,31 @@ function VideoBooks({ onBack }) {
     { id:"roxs-secret-code",group:"Years 3–4",range:"Stories to explore and discuss",color:"#76a9dc",emoji:"🔐",title:"Rox’s Secret Code",author:"By Mara Lecocq",description:"A story about Rox and a secret code.",video:"lEhXizCITgQ" },
     { id:"hello-ruby-adventures",group:"Years 3–4",range:"Stories to explore and discuss",color:"#76a9dc",emoji:"💻",title:"Hello Ruby: Adventures in Coding",author:"By Linda Liukas",description:"Join Ruby on a playful adventure that introduces the ideas behind coding, computers and computational thinking.",video:"ZclTs81Zz2Y" },
   ];
+  const [watchedBooks, setWatchedBooks] = useState(() => {
+    try { return JSON.parse(localStorage.getItem("aisha-video-books-watched") || "[]"); }
+    catch { return []; }
+  });
+  useEffect(() => {
+    localStorage.setItem("aisha-video-books-watched", JSON.stringify(watchedBooks));
+  }, [watchedBooks]);
+  const toggleWatched = (id) => setWatchedBooks(old =>
+    old.includes(id) ? old.filter(item => item !== id) : [...old, id]
+  );
+
   return <>
     <div style={{display:"flex",alignItems:"center",gap:".8rem",marginBottom:"1.25rem"}}>
       <button type="button" className="secondary-button" onClick={onBack}>← Back to Books</button>
       <span style={{fontSize:"1.5rem"}}>🎬</span>
     </div>
     <PageHeading eyebrow="READ, WATCH & EXPLORE" title="Video Books" subtitle="Choose a story, get comfy and enjoy watching!" emoji="📚" />
+    <div className="video-books-progress">
+      <span>📖 {watchedBooks.length} of {books.length} books watched</span>
+      <div className="video-books-progress-track"><span style={{width:`${(watchedBooks.length / books.length) * 100}%`}} /></div>
+    </div>
     <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(min(100%,340px),1fr))",gap:"1.25rem",alignItems:"start"}}>
-      {books.map(book => <section className="panel" key={book.id} style={{display:"grid",gap:".85rem",minWidth:0}}>
+      {books.map(book => {
+        const isWatched = watchedBooks.includes(book.id);
+        return <section className={`panel video-book-card ${isWatched ? "is-watched" : ""}`} key={book.id} style={{display:"grid",gap:".85rem",minWidth:0}}>
         <div style={{display:"flex",alignItems:"center",gap:".75rem"}}>
           <span style={{fontSize:"1.8rem"}}>{book.emoji}</span>
           <div><p className="eyebrow" style={{margin:"0 0 .2rem"}}>{book.group}</p><small>{book.range}</small></div>
@@ -573,7 +590,11 @@ function VideoBooks({ onBack }) {
           <iframe src={`https://www.youtube-nocookie.com/embed/${book.video}?rel=0`} title={book.title} loading="lazy" referrerPolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen style={{position:"absolute",inset:0,width:"100%",height:"100%",border:0}} />
         </div>
         <div><h2 style={{margin:"0 0 .25rem"}}>{book.title}</h2>{book.author&&<p style={{margin:"0 0 .55rem",fontSize:".9rem",fontWeight:600}}>{book.author}</p>}<p style={{margin:0,lineHeight:1.55}}>{book.description}</p></div>
-      </section>)}
+          <button type="button" className={`video-book-toggle ${isWatched ? "watched" : ""}`} onClick={() => toggleWatched(book.id)} aria-pressed={isWatched}>
+            {isWatched ? "✓ Watched" : "＋ Mark as watched"}
+          </button>
+        </section>;
+      })}
     </div>
   </>;
 }
