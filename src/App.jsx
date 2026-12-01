@@ -1110,8 +1110,8 @@ function MathGames({ awardTreasureStar, hasTreasureStar }) {
     <div className="treasure-question-art">🦊</div>
     <p className="eyebrow">SOLVE THE CLUE</p>
     <h2 className="treasure-question">{current.question}</h2>
-    <div className="treasure-answer-grid">{current.options.map((option) => <button key={option} disabled={Boolean(choice)} className={choice === option ? (choice === current.answer ? "treasure-answer correct" : "treasure-answer incorrect") : "treasure-answer"} onClick={() => choose(option)}>{option}</button>)}</div>
-    {choice && <><p className={choice === current.answer ? "treasure-feedback right" : "treasure-feedback"}>{choice === current.answer ? "Well done! That is the correct answer! 🌟" : `Good try! The correct answer is ${current.answer}. Keep going! 💛`}</p><button className="primary-button" onClick={next}>{index === tasks.length - 1 ? "Find the treasure!" : "Next clue →"}</button></>}
+    <div className="treasure-answer-grid">{current.options.map((option) => <button key={option} disabled={Boolean(choice)} className={String(choice) === String(option) && choice !== "" ? (String(choice) === String(current.answer) ? "treasure-answer correct" : "treasure-answer incorrect") : "treasure-answer"} onClick={() => choose(option)}>{option}</button>)}</div>
+    {choice && <><p className={String(choice) === String(current.answer) ? "treasure-feedback right" : "treasure-feedback"}>{String(choice) === String(current.answer) ? "Well done! That is the correct answer! 🌟" : `Good try! The correct answer is ${current.answer}. Keep going! 💛`}</p><button className="primary-button" onClick={next}>{index === tasks.length - 1 ? "Find the treasure!" : "Next clue →"}</button></>}
   </section>;
 }
 
