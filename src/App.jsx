@@ -667,6 +667,12 @@ function FutureWorld({ markCompleted }) {
       ["Where do biologists work?","They may work in laboratories, nature reserves, museums, universities or outdoors in forests and oceans."],
       ["What skills help?","Curiosity, careful observation, patience, asking questions and looking closely at evidence."],
       ["Try it!","Choose a plant or small animal near your home. Observe it carefully, draw it and write three things you notice."]
+    ]},
+    {id:"geologist",emoji:"🪨",title:"Geologist",category:"Science & Earth",art:"doctor",sections:[
+      ["What does a geologist do?","Geologists study the Earth, including rocks, minerals, volcanoes and how mountains and landscapes form."],
+      ["Where do geologists work?","They may work outdoors collecting rock samples, in laboratories studying them, or in museums and universities."],
+      ["What skills help?","Curiosity, careful observation, patience, asking questions and noticing patterns in nature."],
+      ["Try it!","Find a rock or pebble. Look closely at its colors, patterns and texture. Draw it and describe what you notice."]
     ]}
   ];
   return <>
