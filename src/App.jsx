@@ -885,7 +885,7 @@ function MyFeelings({ markCompleted }) {
                 <p>{item.intro}</p>
                 <p><b>How might it feel?</b> {item.clues}</p>
                 <p><b>Example:</b> {item.example}</p>
-                <span className="feeling-flip-back-hint">Tap to turn back ↶</span>
+                <span className="feeling-flip-back-hint">👆</span>
               </div>
             </div>
           </div>
@@ -918,13 +918,12 @@ function Food() {
     <PageHeading eyebrow="FOOD" title="Eat a rainbow!" subtitle="Discover one ingredient at a time and learn how it helps your body." emoji="🌈" />
     <div className="food-ingredient-grid">
     <section className="panel food-ingredient-card">
-      <div className="panel-heading"><div><p className="eyebrow">THIS WEEK'S INGREDIENT</p><h2>🥕 Meet the carrot!</h2></div><span className="small-tag">WEEK 1</span></div>
+      <div className="panel-heading"><div><h2>🥕 Meet the carrot</h2></div><span className="small-tag">WEEK 1</span></div>
       <button type="button" onClick={()=>setCarrotOpen(value=>!value)} aria-pressed={carrotOpen} style={{width:"100%",maxWidth:"430px",minHeight:"260px",margin:"0 auto",padding:"1.4rem",border:"1px solid var(--border-color, #e5e7eb)",borderRadius:"18px",background:carrotOpen?"#fff8ed":"#fffaf2",color:"#49351f",display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",gap:".8rem",textAlign:"center",cursor:"pointer",boxShadow:"0 4px 14px rgba(80,55,20,.07)"}}>
         {!carrotOpen ? <>
           <span role="img" aria-label="Carrot" style={{fontSize:"5.5rem",lineHeight:1}}>🥕</span>
           <strong style={{fontSize:"1.5rem"}}>Carrot</strong>
-          <span style={{fontWeight:700}}>Helps keep your eyes healthy 👀</span>
-          <small>Tap to discover what's inside ↻</small>
+          <small>👆</small>
         </> : <>
           <strong style={{fontSize:"1.3rem"}}>What's inside a carrot?</strong>
           <div style={{textAlign:"left",width:"100%",lineHeight:1.55,fontSize:".94rem"}}>
@@ -934,18 +933,17 @@ function Food() {
             <p><b>Potassium:</b> Helps your muscles and nerves work.</p>
             <p><b>Did you know?</b> Eating lots of carrots regularly can make your skin look slightly yellow-orange because of beta-carotene. It's usually harmless and fades when you eat less.</p>
           </div>
-          <small>Tap to turn back ↶</small>
+          <small>👆</small>
         </>}
       </button>
     </section>
     <section className="panel" style={{display:"grid",gap:"1rem",marginBottom:"1.25rem"}}>
-      <div className="panel-heading"><div><p className="eyebrow">NEXT INGREDIENT</p><h2>🥦 Meet the broccoli!</h2></div><span className="small-tag">WEEK 2</span></div>
+      <div className="panel-heading"><div><h2>🥦 Meet the broccoli</h2></div><span className="small-tag">WEEK 2</span></div>
       <button type="button" onClick={()=>setBroccoliOpen(value=>!value)} aria-pressed={broccoliOpen} style={{width:"100%",maxWidth:"430px",minHeight:"260px",margin:"0 auto",padding:"1.4rem",border:"1px solid var(--border-color, #e5e7eb)",borderRadius:"18px",background:broccoliOpen?"#effaf0":"#f4fbf1",color:"#29452b",display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",gap:".8rem",textAlign:"center",cursor:"pointer",boxShadow:"0 4px 14px rgba(30,70,30,.07)"}}>
         {!broccoliOpen ? <>
           <span role="img" aria-label="Broccoli" style={{fontSize:"5.5rem",lineHeight:1}}>🥦</span>
           <strong style={{fontSize:"1.5rem"}}>Broccoli</strong>
-          <span style={{fontWeight:700}}>Helps keep your body strong and healthy 💚</span>
-          <small>Tap to discover what's inside ↻</small>
+          <small>👆</small>
         </> : <>
           <strong style={{fontSize:"1.3rem"}}>What's inside broccoli?</strong>
           <div style={{textAlign:"left",width:"100%",lineHeight:1.55,fontSize:".94rem"}}>
@@ -956,18 +954,17 @@ function Food() {
             <p><b>Potassium:</b> Helps your muscles and nerves work properly.</p>
             <p><b>Did you know?</b> Broccoli is part of the cabbage family. Its green color comes from chlorophyll, the pigment plants use to capture sunlight.</p>
           </div>
-          <small>Tap to turn back ↶</small>
+          <small>👆</small>
         </>}
       </button>
     </section>
     <section className="panel" style={{display:"grid",gap:"1rem",marginBottom:"1.25rem"}}>
-      <div className="panel-heading"><div><p className="eyebrow">NEXT INGREDIENT</p><h2>🥑 Meet the avocado!</h2></div><span className="small-tag">WEEK 3</span></div>
+      <div className="panel-heading"><div><h2>🥑 Meet the avocado</h2></div><span className="small-tag">WEEK 3</span></div>
       <button type="button" onClick={()=>setAvocadoOpen(value=>!value)} aria-pressed={avocadoOpen} style={{width:"100%",maxWidth:"430px",minHeight:"260px",margin:"0 auto",padding:"1.4rem",border:"1px solid var(--border-color, #e5e7eb)",borderRadius:"18px",background:avocadoOpen?"#f0f8e9":"#f5faef",color:"#35502c",display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",gap:".8rem",textAlign:"center",cursor:"pointer",boxShadow:"0 4px 14px rgba(30,70,30,.07)"}}>
         {!avocadoOpen ? <>
           <span role="img" aria-label="Avocado" style={{fontSize:"5.5rem",lineHeight:1}}>🥑</span>
           <strong style={{fontSize:"1.5rem"}}>Avocado</strong>
-          <span style={{fontWeight:700}}>Contains healthy fats that help your body grow 💚</span>
-          <small>Tap to discover what's inside ↻</small>
+          <small>👆</small>
         </> : <>
           <strong style={{fontSize:"1.3rem"}}>What's inside an avocado?</strong>
           <div style={{textAlign:"left",width:"100%",lineHeight:1.55,fontSize:".94rem"}}>
@@ -977,18 +974,17 @@ function Food() {
             <p><b>Folate (vitamin B9):</b> Helps your body make healthy new cells.</p>
             <p><b>Did you know?</b> Avocados are fruits, even though we often eat them like vegetables!</p>
           </div>
-          <small>Tap to turn back ↶</small>
+          <small>👆</small>
         </>}
       </button>
     </section>
     <section className="panel" style={{display:"grid",gap:"1rem",marginBottom:"1.25rem"}}>
-      <div className="panel-heading"><div><p className="eyebrow">THIS WEEK'S INGREDIENT</p><h2>🐟 Meet the salmon!</h2></div><span className="small-tag">WEEK 4</span></div>
+      <div className="panel-heading"><div><h2>🐟 Meet the salmon</h2></div><span className="small-tag">WEEK 4</span></div>
       <button type="button" onClick={()=>setSalmonOpen(value=>!value)} aria-pressed={salmonOpen} style={{width:"100%",maxWidth:"430px",minHeight:"260px",margin:"0 auto",padding:"1.4rem",border:"1px solid var(--border-color, #e5e7eb)",borderRadius:"18px",background:salmonOpen?"#edf7fb":"#f2f9fc",color:"#294653",display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",gap:".8rem",textAlign:"center",cursor:"pointer",boxShadow:"0 4px 14px rgba(30,70,90,.07)"}}>
         {!salmonOpen ? <>
           <span role="img" aria-label="Salmon" style={{fontSize:"5.5rem",lineHeight:1}}>🐟</span>
           <strong style={{fontSize:"1.5rem"}}>Salmon</strong>
-          <span style={{fontWeight:700}}>Helps your brain, muscles and body grow 🧠💪</span>
-          <small>Tap to discover what's inside ↻</small>
+          <small>👆</small>
         </> : <>
           <strong style={{fontSize:"1.3rem"}}>What's inside salmon?</strong>
           <div style={{textAlign:"left",width:"100%",lineHeight:1.55,fontSize:".94rem"}}>
@@ -998,18 +994,17 @@ function Food() {
             <p><b>Vitamin B12:</b> Helps your body make red blood cells and keep your nerves working.</p>
             <p><b>Did you know?</b> Salmon are fish that are born in freshwater, spend part of their lives in the sea, and often return to freshwater rivers to lay their eggs.</p>
           </div>
-          <small>Tap to turn back ↶</small>
+          <small>👆</small>
         </>}
       </button>
     </section>
     <section className="panel food-ingredient-card">
-      <div className="panel-heading"><div><p className="eyebrow">NEXT INGREDIENT</p><h2>🍓 Meet the strawberry!</h2></div><span className="small-tag">WEEK 5</span></div>
+      <div className="panel-heading"><div><h2>🍓 Meet the strawberry</h2></div><span className="small-tag">WEEK 5</span></div>
       <button type="button" onClick={()=>setStrawberryOpen(value=>!value)} aria-pressed={strawberryOpen} className="food-ingredient-button strawberry-ingredient">
         {!strawberryOpen ? <>
           <span role="img" aria-label="Strawberry" className="food-ingredient-emoji">🍓</span>
           <strong>Strawberry</strong>
-          <span>Contains vitamin C to help keep you healthy ❤️</span>
-          <small>Tap to discover what's inside ↻</small>
+          <small>👆</small>
         </> : <>
           <strong>What's inside a strawberry?</strong>
           <div className="food-ingredient-facts">
@@ -1019,7 +1014,7 @@ function Food() {
             <p><b>Water:</b> Strawberries contain lots of water, which helps keep you hydrated.</p>
             <p><b>Did you know?</b> The tiny dots on the outside of a strawberry are its fruits, each containing a seed!</p>
           </div>
-          <small>Tap to turn back ↶</small>
+          <small>👆</small>
         </>}
       </button>
     </section>
