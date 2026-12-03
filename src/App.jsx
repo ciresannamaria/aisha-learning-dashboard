@@ -1084,13 +1084,35 @@ function MathGames({ awardTreasureStar, hasTreasureStar }) {
     }
   }
 
-  if (!playing) return <section className="treasure-game-grid">
-    <button className="treasure-game-card" onClick={startHunt}>
-      <span className="treasure-game-art">🗺️💎</span>
-      <span className="treasure-game-name">Math Treasure Hunt</span>
-      <span className="treasure-game-play">Play <b>→</b></span>
-    </button>
-  </section>;
+  if (!playing) return <>
+    <PageHeading eyebrow="MATH GAMES" title="Let's play with numbers!" subtitle="Choose a game and have fun practising your maths." emoji="🧩" />
+    <section className="treasure-game-grid">
+      <button className="treasure-game-card" onClick={startHunt}>
+        <span className="treasure-game-art">🗺️💎</span>
+        <span className="treasure-game-name">Math Treasure Hunt</span>
+        <span className="treasure-game-description">Solve number clues and find the treasure.</span>
+        <span className="treasure-game-play">Play <b>→</b></span>
+      </button>
+      <a className="treasure-game-card treasure-resource-card" href="https://mathsdash.co.uk/" target="_blank" rel="noopener noreferrer">
+        <span className="treasure-game-art">🏃‍♀️🌈</span>
+        <span className="treasure-game-name">Maths Dash</span>
+        <span className="treasure-game-description">Run, jump and solve maths questions through colourful worlds.</span>
+        <span className="treasure-game-play">Play online <b>↗</b></span>
+      </a>
+      <a className="treasure-game-card treasure-resource-card" href="https://mathumo.academy/games/" target="_blank" rel="noopener noreferrer">
+        <span className="treasure-game-art">🚀🧩</span>
+        <span className="treasure-game-name">Mathumo Academy</span>
+        <span className="treasure-game-description">Explore number games, puzzles, money and fractions.</span>
+        <span className="treasure-game-play">Play online <b>↗</b></span>
+      </a>
+      <a className="treasure-game-card treasure-resource-card" href="https://smarties.co/" target="_blank" rel="noopener noreferrer">
+        <span className="treasure-game-art">🍬🔢</span>
+        <span className="treasure-game-name">Smarties</span>
+        <span className="treasure-game-description">Try maths, logic and other short learning games.</span>
+        <span className="treasure-game-play">Play online <b>↗</b></span>
+      </a>
+    </section>
+  </>;
 
   if (finished) return <section className="treasure-play-panel">
     <button className="treasure-back" onClick={() => setPlaying(false)}>← All games</button>
