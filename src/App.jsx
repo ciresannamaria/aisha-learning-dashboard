@@ -677,6 +677,12 @@ function FutureWorld({ markCompleted }) {
       ["Where do geologists work?","They may work outdoors collecting rock samples, in laboratories studying them, or in museums and universities."],
       ["What skills help?","Curiosity, careful observation, patience, asking questions and noticing patterns in nature."],
       ["Try it!","Find a rock or pebble. Look closely at its colors, patterns and texture. Draw it and describe what you notice."]
+    ]},
+    {id:"architect",emoji:"🏛️",title:"Architect",category:"Design & Buildings",art:"programmer",sections:[
+      ["What does an architect do?","Architects design buildings and spaces. They plan how places will look, feel and work for the people who use them."],
+      ["Where do architects work?","They often work in design studios or offices and visit building sites to see how projects are progressing."],
+      ["What skills help?","Creativity, drawing, problem-solving, careful measuring and understanding shapes and space."],
+      ["Try it!","Design a dream treehouse. Draw its rooms, add a way to get inside and label three special features."]
     ]}
   ];
   return <>
@@ -822,6 +828,17 @@ function MyFeelings({ markCompleted }) {
         {question:"How might feeling content be different from feeling excited?",options:["Content feels calm and settled, while excited often feels energetic","Content always means feeling bored","There is no difference at all"],correct:0,why:"Contentment is usually calm and peaceful, while excitement often comes with lots of energy."}
       ]
     }
+    ,
+    {
+      id:"frustrated",emoji:"😣",name:"Frustrated",german:"Frustriert",
+      intro:"Frustration is a feeling you might have when something is difficult, keeps going wrong, or does not happen the way you want.",
+      clues:"You may feel tense, sigh, frown, or want to stop trying for a moment.",
+      example:"You are building something, but it keeps falling down. You might feel frustrated.",
+      questions:[
+        {question:"When might you feel frustrated?",options:["When a puzzle is difficult and you cannot find the answer yet","When you finish a fun game","When you are enjoying a story"],correct:0,why:"A difficult task can feel frustrating, especially when you have been trying for a while."},
+        {question:"What could help when you feel frustrated?",options:["Take a short break, breathe, and try a different idea","Shout at yourself","Decide you can never learn it"],correct:0,why:"A pause and a new approach can help you feel ready to try again."}
+      ]
+    }
   ];
   const current=lessons.find(item=>item.id===openFeeling);
   function openCard(item) {
@@ -896,9 +913,11 @@ function Food() {
   const [broccoliOpen, setBroccoliOpen] = useState(false);
   const [avocadoOpen, setAvocadoOpen] = useState(false);
   const [salmonOpen, setSalmonOpen] = useState(false);
+  const [strawberryOpen, setStrawberryOpen] = useState(false);
   return <>
     <PageHeading eyebrow="FOOD" title="Eat a rainbow!" subtitle="Discover one ingredient at a time and learn how it helps your body." emoji="🌈" />
-    <section className="panel" style={{display:"grid",gap:"1rem",marginBottom:"1.25rem"}}>
+    <div className="food-ingredient-grid">
+    <section className="panel food-ingredient-card">
       <div className="panel-heading"><div><p className="eyebrow">THIS WEEK'S INGREDIENT</p><h2>🥕 Meet the carrot!</h2></div><span className="small-tag">WEEK 1</span></div>
       <button type="button" onClick={()=>setCarrotOpen(value=>!value)} aria-pressed={carrotOpen} style={{width:"100%",maxWidth:"430px",minHeight:"260px",margin:"0 auto",padding:"1.4rem",border:"1px solid var(--border-color, #e5e7eb)",borderRadius:"18px",background:carrotOpen?"#fff8ed":"#fffaf2",color:"#49351f",display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",gap:".8rem",textAlign:"center",cursor:"pointer",boxShadow:"0 4px 14px rgba(80,55,20,.07)"}}>
         {!carrotOpen ? <>
@@ -983,6 +1002,28 @@ function Food() {
         </>}
       </button>
     </section>
+    <section className="panel food-ingredient-card">
+      <div className="panel-heading"><div><p className="eyebrow">NEXT INGREDIENT</p><h2>🍓 Meet the strawberry!</h2></div><span className="small-tag">WEEK 5</span></div>
+      <button type="button" onClick={()=>setStrawberryOpen(value=>!value)} aria-pressed={strawberryOpen} className="food-ingredient-button strawberry-ingredient">
+        {!strawberryOpen ? <>
+          <span role="img" aria-label="Strawberry" className="food-ingredient-emoji">🍓</span>
+          <strong>Strawberry</strong>
+          <span>Contains vitamin C to help keep you healthy ❤️</span>
+          <small>Tap to discover what's inside ↻</small>
+        </> : <>
+          <strong>What's inside a strawberry?</strong>
+          <div className="food-ingredient-facts">
+            <p><b>Vitamin C:</b> Helps your body heal and supports your immune system.</p>
+            <p><b>Fiber:</b> Helps your digestion.</p>
+            <p><b>Folate (vitamin B9):</b> Helps your body make healthy new cells.</p>
+            <p><b>Water:</b> Strawberries contain lots of water, which helps keep you hydrated.</p>
+            <p><b>Did you know?</b> The tiny dots on the outside of a strawberry are its fruits, each containing a seed!</p>
+          </div>
+          <small>Tap to turn back ↶</small>
+        </>}
+      </button>
+    </section>
+    </div>
     <section className="balanced-food-layout">
       <div className="balanced-plate-visual" role="img" aria-label="A balanced plate with vegetables, fruit, chicken, rice and potatoes">
         <div className="balanced-plate">
