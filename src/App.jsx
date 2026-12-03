@@ -126,7 +126,7 @@ function App() {
   ], [earnedToday, progress.completed]);
 
   function markCompleted(id) {
-    const labels = { "profession-teacher": "Professions · explored Teacher", "profession-doctor": "Professions · explored Doctor", "profession-programmer": "Professions · explored Programmer", "coding-Scratch": "Coding Lab · opened Scratch", "coding-Code.org": "Coding Lab · opened Code.org", "coding-Blockly Games": "Coding Lab · opened Blockly Games", "feeling-happy": "Emotions · learned about Happiness", "feeling-awe": "Emotions · learned about Awe" };
+    const labels = { "profession-teacher": "Professions · explored Teacher", "profession-doctor": "Professions · explored Doctor", "profession-programmer": "Professions · explored Programmer", "profession-architect": "Professions · explored Architect", "coding-Scratch": "Coding Lab · opened Scratch", "coding-Code.org": "Coding Lab · opened Code.org", "coding-Blockly Games": "Coding Lab · opened Blockly Games", "feeling-happy": "Emotions · learned about Happiness", "feeling-awe": "Emotions · learned about Awe", "feeling-frustrated": "Emotions · learned about Frustration" };
     setProgress((old) => {
       // Profession and emotion cards award a star only the first time they are opened on this device.
       if ((id.startsWith("profession-") || id.startsWith("feeling-")) && old.completed.includes(id)) return old;
