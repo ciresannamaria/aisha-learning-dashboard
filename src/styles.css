@@ -576,3 +576,8 @@ button{cursor:pointer}
 .video-book-toggle:hover{background:#f2edf8}
 .video-book-toggle.watched{border-color:#b9d4ad;background:#edf6e9;color:#4f7c45}
 @media(max-width:600px){.video-books-progress{align-items:flex-start;flex-direction:column;gap:8px}.video-books-progress-track{width:100%;flex:none}}
+
+
+.treasure-resource-card{text-decoration:none;text-align:center}
+.treasure-game-description{max-width:230px;min-height:42px;font-size:13px;line-height:1.45;color:#777286}
+.treasure-resource-card:hover{text-decoration:none}
