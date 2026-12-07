@@ -491,6 +491,7 @@ function MyAchievements() {
     { icon: "♟️", title: "Chess lessons", age: "Playing chess since age 6", description: "I have been learning to play chess, think carefully, plan my moves and solve problems one move at a time." },
     { icon: "🏊", title: "Swimming lessons", age: "Building confidence in the water", description: "I have been taking swimming lessons and practicing my skills, coordination and confidence in the water." },
     { icon: "💃", title: "Dance lessons", age: "My dance journey", description: "I took dance lessons and practiced moving to music, rhythm, coordination and expressing myself through dance!" },
+    { icon: "🪈", title: "Flute lessons", age: "Learning to play the flute", description: "I am taking music lessons and learning to play the flute. I am practising how to make music, follow melodies and express myself through sound." },
     { icon: "🌍", title: "Three languages", age: "By age 7", description: "I have learned to speak and communicate in English and German. I also completely understand Romanian. That means I can understand and connect with three languages!" }
   ];
   const braveMoments = [
