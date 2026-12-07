@@ -213,6 +213,7 @@ function Calendar() {
   const [selectedDate, setSelectedDate] = useState(todayKey);
   const [calendarOpen, setCalendarOpen] = useState(false);
   const [addingEvent, setAddingEvent] = useState(false);
+  const [editingEventId, setEditingEventId] = useState(null);
   const [draft, setDraft] = useState({ title: "", time: "", detail: "", icon: "📌" });
   const [customEvents, setCustomEvents] = useState(() => {
     try { return JSON.parse(localStorage.getItem("aisha-calendar-custom-events") || "[]"); }
@@ -283,8 +284,8 @@ function Calendar() {
     setSelectedDate(dateKey(next));
     setMonth(new Date(next.getFullYear(), next.getMonth(), 1));
   };
-  const openDay = (key) => { setSelectedDate(key); setAddingEvent(false); setDraft({ title: "", time: "", detail: "", icon: "📌" }); setCalendarOpen(true); };
-  const closeDay = () => { setCalendarOpen(false); setAddingEvent(false); };
+  const openDay = (key) => { setSelectedDate(key); setAddingEvent(false); setEditingEventId(null); setDraft({ title: "", time: "", detail: "", icon: "📌" }); setCalendarOpen(true); };
+  const closeDay = () => { setCalendarOpen(false); setAddingEvent(false); setEditingEventId(null); };
   useEffect(() => {
     if (!calendarOpen) return;
     const onKeyDown = (event) => { if (event.key === "Escape") closeDay(); };
@@ -293,11 +294,27 @@ function Calendar() {
   }, [calendarOpen]);
   const saveEvent = () => {
     if (!draft.title.trim()) return;
-    const updated = [...customEvents, { ...draft, title: draft.title.trim(), date: selectedDate, time: draft.time.trim() || "All day", icon: draft.icon || "📌", color: "custom", id: Date.now() }];
+    const updatedEvent = { ...draft, title: draft.title.trim(), date: selectedDate, time: draft.time.trim() || "All day", icon: draft.icon || "📌", color: "custom" };
+    const updated = editingEventId !== null
+      ? customEvents.map(item => item.id === editingEventId ? { ...item, ...updatedEvent } : item)
+      : [...customEvents, { ...updatedEvent, id: Date.now() }];
     setCustomEvents(updated);
     localStorage.setItem("aisha-calendar-custom-events", JSON.stringify(updated));
     setDraft({ title: "", time: "", detail: "", icon: "📌" });
     setAddingEvent(false);
+    setEditingEventId(null);
+  };
+  const editEvent = (event) => {
+    setDraft({ title: event.title || "", time: event.time || "", detail: event.detail || "", icon: event.icon || "📌" });
+    setEditingEventId(event.id);
+    setAddingEvent(true);
+  };
+  const deleteEvent = (event) => {
+    if (!window.confirm(`Delete “${event.title}” from the calendar?`)) return;
+    const updated = customEvents.filter(item => item.id !== event.id);
+    setCustomEvents(updated);
+    localStorage.setItem("aisha-calendar-custom-events", JSON.stringify(updated));
+    if (editingEventId === event.id) { setAddingEvent(false); setEditingEventId(null); setDraft({ title: "", time: "", detail: "", icon: "📌" }); }
   };
   const goToThisWeek = () => { setSelectedDate(todayKey); setMonth(new Date(today.getFullYear(), today.getMonth(), 1)); };
   return <>
@@ -334,15 +351,15 @@ function Calendar() {
       <section className="calendar-day-modal" role="dialog" aria-modal="true" aria-labelledby="calendar-modal-title">
         <div className="calendar-modal-heading"><div><p className="eyebrow">DAY DETAILS</p><h2 id="calendar-modal-title">{selected.toLocaleDateString("en-US", { weekday: "long", day: "numeric", month: "long", year: "numeric" })}</h2></div><button className="calendar-modal-close" onClick={closeDay} aria-label="Close day details">×</button></div>
         <div className="calendar-modal-events">
-          {selectedEvents.length ? selectedEvents.map((event,index) => <article className="calendar-event-card" key={event.id || event.title + index}><span>{event.icon}</span><div><b>{event.title}</b><small>{event.time}</small>{event.detail && <p>{event.detail}</p>}</div></article>) : <p className="calendar-empty-note">No plans yet. Add something to this day!</p>}
+          {selectedEvents.length ? selectedEvents.map((event,index) => <article className="calendar-event-card" key={event.id || event.title + index}><span>{event.icon}</span><div style={{flex:1,minWidth:0}}><b>{event.title}</b><small>{event.time}</small>{event.detail && <p>{event.detail}</p>}</div>{event.color === "custom" && <div style={{display:"flex",gap:6,flexShrink:0}}><button type="button" className="secondary-button" onClick={() => editEvent(event)} aria-label={`Edit ${event.title}`}>✏️</button><button type="button" className="secondary-button" onClick={() => deleteEvent(event)} aria-label={`Delete ${event.title}`}>🗑️</button></div>}</article>) : <p className="calendar-empty-note">No plans yet. Add something to this day!</p>}
         </div>
-        {!addingEvent ? <button className="calendar-add-event" onClick={() => setAddingEvent(true)}><span>＋</span> Add another event</button> : <div className="calendar-add-form">
-          <h3>＋ New event</h3>
+        {!addingEvent ? <button className="calendar-add-event" onClick={() => { setEditingEventId(null); setDraft({ title: "", time: "", detail: "", icon: "📌" }); setAddingEvent(true); }}><span>＋</span> Add another event</button> : <div className="calendar-add-form">
+          <h3>{editingEventId !== null ? "✏️ Edit event" : "＋ New event"}</h3>
           <label>Event name<input autoFocus value={draft.title} onChange={event => setDraft(old => ({ ...old, title: event.target.value }))} placeholder="What are we doing?" /></label>
           <label>Time<input value={draft.time} onChange={event => setDraft(old => ({ ...old, time: event.target.value }))} placeholder="e.g. 10:00 AM or All day" /></label>
           <label>Details<textarea rows="2" value={draft.detail} onChange={event => setDraft(old => ({ ...old, detail: event.target.value }))} placeholder="Add a note (optional)" /></label>
           <label>Icon<select value={draft.icon} onChange={event => setDraft(old => ({ ...old, icon: event.target.value }))}>{["📌","🎉","🎒","🏫","🦷","🎨","⚽","🎵","🍽️","🎄","🤝","🚗","🏊","♟️"].map(icon => <option key={icon}>{icon}</option>)}</select></label>
-          <div className="calendar-form-actions"><button className="secondary-button" onClick={() => setAddingEvent(false)}>Cancel</button><button className="primary-button" onClick={saveEvent} disabled={!draft.title.trim()}>Save event ✓</button></div>
+          <div className="calendar-form-actions"><button className="secondary-button" onClick={() => { setAddingEvent(false); setEditingEventId(null); setDraft({ title: "", time: "", detail: "", icon: "📌" }); }}>Cancel</button><button className="primary-button" onClick={saveEvent} disabled={!draft.title.trim()}>{editingEventId !== null ? "Save changes ✓" : "Save event ✓"}</button></div>
         </div>}
       </section>
     </div>}
