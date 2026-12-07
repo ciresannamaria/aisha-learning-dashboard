@@ -1061,33 +1061,12 @@ function Food() {
       </button>
     </section>
     </div>
-    <section className="balanced-food-layout">
-      <div className="balanced-plate-visual" role="img" aria-label="A balanced plate with vegetables, fruit, chicken, rice and potatoes">
-        <div className="balanced-plate">
-          <div className="plate-food plate-vegetables"><span>🥦</span><span>🥕</span><span>🥬</span><span>🍅</span><span>🥒</span><span>🥑</span></div>
-          <div className="plate-food plate-fruit"><span>🍓</span><span>🫐</span><span>🍊</span></div>
-          <div className="plate-food plate-carbs"><span>🍚</span><span>🥔</span></div>
-          <div className="plate-food plate-protein"><span>🍗</span><span>🥚</span></div>
-        </div>
-        <p className="plate-caption">A colorful, balanced meal</p>
+    <section className="panel" style={{padding:"1rem",marginTop:"1.25rem"}}>
+      <div className="panel-heading"><h2>🍽️ Harvard Healthy Eating Plate</h2></div>
+      <div style={{width:"100%",height:"min(78vw,720px)",minHeight:"420px",overflow:"hidden",borderRadius:"14px",background:"#fff"}}>
+        <iframe title="Harvard Healthy Eating Plate" src="https://nutritionsource.hsph.harvard.edu/wp-content/uploads/2012/10/healthy-eating-plate.pdf#toolbar=0&navpanes=0" style={{width:"100%",height:"100%",border:0}} />
       </div>
-      <div className="balanced-food-guide">
-        <p className="eyebrow">A BALANCED PLATE</p>
-        <h2>Three helpful food groups</h2>
-        <div className="balanced-food-group food-fiber">
-          <span className="balanced-food-icon">🥦🍓</span>
-          <div><h3>Vegetables & fruits</h3><b>Fiber</b><p>Help digestion and keep our bodies healthy.</p></div>
-        </div>
-        <div className="balanced-food-group food-carbs">
-          <span className="balanced-food-icon">🍞🥔</span>
-          <div><h3>Grains & potatoes</h3><b>Carbohydrates</b><p>Give us energy to learn, play and move.</p></div>
-        </div>
-        <div className="balanced-food-group food-protein">
-          <span className="balanced-food-icon">🍗🥚</span>
-          <div><h3>Meat & other protein foods</h3><b>Protein</b><p>Help our bodies grow and repair.</p></div>
-        </div>
-        <p className="balanced-food-note">A balanced meal includes foods from all three groups. The foods can be different every day!</p>
-      </div>
+      <p style={{fontSize:".8rem",color:"#687386",marginTop:".6rem"}}>Image: Harvard T.H. Chan School of Public Health · The Nutrition Source</p>
     </section>
   </>;
 }
