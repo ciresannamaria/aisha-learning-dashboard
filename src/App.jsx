@@ -126,7 +126,7 @@ function App() {
   ], [earnedToday, progress.completed]);
 
   function markCompleted(id) {
-    const labels = { "profession-teacher": "Professions · explored Teacher", "profession-doctor": "Professions · explored Doctor", "profession-programmer": "Professions · explored Programmer", "profession-architect": "Professions · explored Architect", "coding-Scratch": "Coding Lab · opened Scratch", "coding-Code.org": "Coding Lab · opened Code.org", "coding-Blockly Games": "Coding Lab · opened Blockly Games", "feeling-happy": "Emotions · learned about Happiness", "feeling-awe": "Emotions · learned about Awe", "feeling-frustrated": "Emotions · learned about Frustration" };
+    const labels = { "profession-teacher": "Professions · explored Teacher", "profession-doctor": "Professions · explored Doctor", "profession-programmer": "Professions · explored Programmer", "profession-architect": "Professions · explored Architect", "profession-veterinarian": "Professions · explored Veterinarian", "coding-Scratch": "Coding Lab · opened Scratch", "coding-Code.org": "Coding Lab · opened Code.org", "coding-Blockly Games": "Coding Lab · opened Blockly Games", "feeling-happy": "Emotions · learned about Happiness", "feeling-awe": "Emotions · learned about Awe", "feeling-frustrated": "Emotions · learned about Frustration", "feeling-worried": "Emotions · learned about Worry" };
     setProgress((old) => {
       // Profession and emotion cards award a star only the first time they are opened on this device.
       if ((id.startsWith("profession-") || id.startsWith("feeling-")) && old.completed.includes(id)) return old;
@@ -683,6 +683,12 @@ function FutureWorld({ markCompleted }) {
       ["Where do architects work?","They often work in design studios or offices and visit building sites to see how projects are progressing."],
       ["What skills help?","Creativity, drawing, problem-solving, careful measuring and understanding shapes and space."],
       ["Try it!","Design a dream treehouse. Draw its rooms, add a way to get inside and label three special features."]
+    ]},
+    {id:"veterinarian",emoji:"🐾",title:"Veterinarian",category:"Animal Care",art:"doctor",sections:[
+      ["What does a veterinarian do?","Veterinarians, or vets, look after animals. They check their health, treat illnesses and help animals feel better."],
+      ["Where do veterinarians work?","They often work in animal clinics or hospitals. Some also visit farms or help animals in wildlife centres."],
+      ["What skills help?","Kindness, careful observation, patience, science and gentle handling."],
+      ["Try it!","Make a pretend animal clinic for a toy animal. Draw a check-up card and write three questions you would ask its owner."]
     ]}
   ];
   return <>
@@ -839,6 +845,20 @@ function MyFeelings({ markCompleted }) {
         {question:"What could help when you feel frustrated?",options:["Take a short break, breathe, and try a different idea","Shout at yourself","Decide you can never learn it"],correct:0,why:"A pause and a new approach can help you feel ready to try again."}
       ]
     }
+    ,
+    {
+      id:"worried",
+      emoji:"😟",
+      name:"Worried",
+      german:"Besorgt",
+      intro:"Worried is a feeling you might have when you think something difficult or uncertain could happen.",
+      clues:"You may have lots of thoughts, feel restless, or notice a tight tummy.",
+      example:"You are going to a new place and do not know what to expect. You might feel worried.",
+      questions:[
+        {question:"When might you feel worried?",options:["When you are unsure about something that is coming up","When you are enjoying your favourite game","When you are peacefully asleep"],correct:0,why:"Not knowing what will happen can sometimes make us feel worried."},
+        {question:"What could help when you feel worried?",options:["Talk to someone you trust and ask questions","Keep every worry to yourself","Tell yourself that feelings are bad"],correct:0,why:"Talking to someone you trust can help you understand a worry and feel supported."}
+      ]
+    }
   ];
   const current=lessons.find(item=>item.id===openFeeling);
   function openCard(item) {
@@ -914,6 +934,7 @@ function Food() {
   const [avocadoOpen, setAvocadoOpen] = useState(false);
   const [salmonOpen, setSalmonOpen] = useState(false);
   const [strawberryOpen, setStrawberryOpen] = useState(false);
+  const [blueberryOpen, setBlueberryOpen] = useState(false);
   return <>
     <PageHeading eyebrow="FOOD" title="Eat a rainbow!" subtitle="Discover one ingredient at a time and learn how it helps your body." emoji="🌈" />
     <div className="food-ingredient-grid">
@@ -1013,6 +1034,26 @@ function Food() {
             <p><b>Folate (vitamin B9):</b> Helps your body make healthy new cells.</p>
             <p><b>Water:</b> Strawberries contain lots of water, which helps keep you hydrated.</p>
             <p><b>Did you know?</b> The tiny dots on the outside of a strawberry are its fruits, each containing a seed!</p>
+          </div>
+          <small>👆</small>
+        </>}
+      </button>
+    </section>
+    <section className="panel food-ingredient-card">
+      <div className="panel-heading"><div><h2>🫐 Meet the blueberry</h2></div><span className="small-tag">WEEK 6</span></div>
+      <button type="button" onClick={()=>setBlueberryOpen(value=>!value)} aria-pressed={blueberryOpen} className="food-ingredient-button" style={{background:"#f3f0ff",color:"#44366d"}}>
+        {!blueberryOpen ? <>
+          <span role="img" aria-label="Blueberries" className="food-ingredient-emoji">🫐</span>
+          <strong>Blueberries</strong>
+          <small>👆</small>
+        </> : <>
+          <strong>What's inside blueberries?</strong>
+          <div className="food-ingredient-facts">
+            <p><b>Fiber:</b> Helps your digestion.</p>
+            <p><b>Vitamin C:</b> Helps your body heal and supports your immune system.</p>
+            <p><b>Vitamin K:</b> Helps your blood clot normally and supports healthy bones.</p>
+            <p><b>Plant nutrients:</b> Give blueberries their deep blue colour and help protect our cells.</p>
+            <p><b>Did you know?</b> Blueberries grow on bushes, and their dusty-looking coating is a natural protective layer.</p>
           </div>
           <small>👆</small>
         </>}
