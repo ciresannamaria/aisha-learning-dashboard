@@ -214,31 +214,39 @@ function Calendar() {
   const [calendarOpen, setCalendarOpen] = useState(false);
   const [addingEvent, setAddingEvent] = useState(false);
   const [editingEventId, setEditingEventId] = useState(null);
-  const [draft, setDraft] = useState({ title: "", time: "", detail: "", icon: "📌" });
+  const [draft, setDraft] = useState({ title: "", date: todayKey, time: "", detail: "", icon: "📌" });
   const [customEvents, setCustomEvents] = useState(() => {
     try { return JSON.parse(localStorage.getItem("aisha-calendar-custom-events") || "[]"); }
+    catch { return []; }
+  });
+  const [eventOverrides, setEventOverrides] = useState(() => {
+    try { return JSON.parse(localStorage.getItem("aisha-calendar-event-overrides") || "{}"); }
+    catch { return {}; }
+  });
+  const [deletedPresetEvents, setDeletedPresetEvents] = useState(() => {
+    try { return JSON.parse(localStorage.getItem("aisha-calendar-deleted-events") || "[]"); }
     catch { return []; }
   });
   const marketEvents = [];
   for (let date = new Date(2026, 10, 5); date <= new Date(2027, 10, 4); date.setDate(date.getDate() + 7)) {
     const key = [date.getFullYear(), String(date.getMonth() + 1).padStart(2, "0"), String(date.getDate()).padStart(2, "0")].join("-");
-    marketEvents.push({ date: key, time: "Morning", title: "Morning market & a sweet treat", detail: "A little stop at the market before work and school to choose some sweets together.", icon: "🍬", color: "market" });
+    marketEvents.push({ id: "market-" + key, date: key, time: "Morning", title: "Morning market & a sweet treat", detail: "A little stop at the market before work and school to choose some sweets together.", icon: "🍬", color: "market" });
   }
   const fridayBreakfastEvents = [];
   for (let date = new Date(2026, 10, 6); date <= new Date(2027, 10, 5); date.setDate(date.getDate() + 7)) {
     const key = [date.getFullYear(), String(date.getMonth() + 1).padStart(2, "0"), String(date.getDate()).padStart(2, "0")].join("-");
-    if (key !== "2026-11-20") fridayBreakfastEvents.push({ date: key, time: "Morning", title: "Special Friday Breakfast", detail: "A lovely breakfast made just for you — a little Friday treat to look forward to!", icon: "🥞", color: "breakfast" });
+    if (key !== "2026-11-20") fridayBreakfastEvents.push({ id: "breakfast-" + key, date: key, time: "Morning", title: "Special Friday Breakfast", detail: "A lovely breakfast made just for you — a little Friday treat to look forward to!", icon: "🥞", color: "breakfast" });
   }
   const recurringSundayEvents = [];
   for (let date = new Date(2026, 10, 8); date <= new Date(2027, 10, 7); date.setDate(date.getDate() + 7)) {
     const key = [date.getFullYear(), String(date.getMonth() + 1).padStart(2, "0"), String(date.getDate()).padStart(2, "0")].join("-");
-    if (date <= new Date(2026, 11, 13)) recurringSundayEvents.push({ date: key, time: "11:00 AM–12:00 PM", title: "Swimming club", detail: "Swimming course (last session: December 13, 2026).", icon: "🏊", color: "swimming" });
-    recurringSundayEvents.push({ date: key, time: "2:30–4:30 PM", title: "Chess club", detail: "Chess club — time to practise moves and play!", icon: "♟️", color: "chess" });
+    if (date <= new Date(2026, 11, 13)) recurringSundayEvents.push({ id: "swimclub-" + key, date: key, time: "11:00 AM–12:00 PM", title: "Swimming club", detail: "Swimming course (last session: December 13, 2026).", icon: "🏊", color: "swimming" });
+    recurringSundayEvents.push({ id: "chess-" + key, date: key, time: "2:30–4:30 PM", title: "Chess club", detail: "Chess club — time to practise moves and play!", icon: "♟️", color: "chess" });
   }
   const thursdaySwimmingEvents = [];
   for (let date = new Date(2026, 10, 26); date <= new Date(2027, 6, 15); date.setDate(date.getDate() + 7)) {
     const key = [date.getFullYear(), String(date.getMonth() + 1).padStart(2, "0"), String(date.getDate()).padStart(2, "0")].join("-");
-    thursdaySwimmingEvents.push({ date: key, time: "12:00–2:00 PM", title: "Swimming lessons", detail: "Swimming lessons.", icon: "🏊", color: "swimming" });
+    thursdaySwimmingEvents.push({ id: "thursday-swim-" + key, date: key, time: "12:00–2:00 PM", title: "Swimming lessons", detail: "Swimming lessons.", icon: "🏊", color: "swimming" });
   }
   const events = [
     { date: "2026-11-07", time: "11:00 AM", title: "Meet our friends", detail: "Sushi together, then a playground visit.", icon: "🍣", color: "sushi" },
@@ -252,7 +260,9 @@ function Calendar() {
     { date: "2026-11-09", time: "All day", title: "No OGS", detail: "No after-school care today.", icon: "📌", color: "school" },
     { date: "2026-11-11", time: "All day", title: "No OGS", detail: "No after-school care today.", icon: "📌", color: "school" },
     ...marketEvents, ...fridayBreakfastEvents, ...recurringSundayEvents, ...thursdaySwimmingEvents, ...customEvents,
-  ];
+  ].map((event, index) => ({ ...event, id: event.id ?? `preset-${index}-${event.date}-${event.title}` }))
+    .filter(event => !deletedPresetEvents.includes(event.id))
+    .map(event => eventOverrides[event.id] ? { ...event, ...eventOverrides[event.id] } : event);
   const year = month.getFullYear();
   const monthIndex = month.getMonth();
   const monthName = month.toLocaleDateString("en-US", { month: "long", year: "numeric" });
@@ -284,7 +294,7 @@ function Calendar() {
     setSelectedDate(dateKey(next));
     setMonth(new Date(next.getFullYear(), next.getMonth(), 1));
   };
-  const openDay = (key) => { setSelectedDate(key); setAddingEvent(false); setEditingEventId(null); setDraft({ title: "", time: "", detail: "", icon: "📌" }); setCalendarOpen(true); };
+  const openDay = (key) => { setSelectedDate(key); setAddingEvent(false); setEditingEventId(null); setDraft({ title: "", date: key, time: "", detail: "", icon: "📌" }); setCalendarOpen(true); };
   const closeDay = () => { setCalendarOpen(false); setAddingEvent(false); setEditingEventId(null); };
   useEffect(() => {
     if (!calendarOpen) return;
@@ -294,26 +304,41 @@ function Calendar() {
   }, [calendarOpen]);
   const saveEvent = () => {
     if (!draft.title.trim()) return;
-    const updatedEvent = { ...draft, title: draft.title.trim(), date: selectedDate, time: draft.time.trim() || "All day", icon: draft.icon || "📌", color: "custom" };
-    const updated = editingEventId !== null
-      ? customEvents.map(item => item.id === editingEventId ? { ...item, ...updatedEvent } : item)
-      : [...customEvents, { ...updatedEvent, id: Date.now() }];
-    setCustomEvents(updated);
-    localStorage.setItem("aisha-calendar-custom-events", JSON.stringify(updated));
-    setDraft({ title: "", time: "", detail: "", icon: "📌" });
+    const updatedEvent = { ...draft, title: draft.title.trim(), date: draft.date || selectedDate, time: draft.time.trim() || "All day", icon: draft.icon || "📌", color: "custom" };
+    let updated = customEvents;
+    if (editingEventId !== null && customEvents.some(item => item.id === editingEventId)) {
+      updated = customEvents.map(item => item.id === editingEventId ? { ...item, ...updatedEvent } : item);
+      setCustomEvents(updated);
+      localStorage.setItem("aisha-calendar-custom-events", JSON.stringify(updated));
+    } else if (editingEventId !== null) {
+      const nextOverrides = { ...eventOverrides, [editingEventId]: updatedEvent };
+      setEventOverrides(nextOverrides);
+      localStorage.setItem("aisha-calendar-event-overrides", JSON.stringify(nextOverrides));
+    } else {
+      updated = [...customEvents, { ...updatedEvent, id: Date.now() }];
+      setCustomEvents(updated);
+      localStorage.setItem("aisha-calendar-custom-events", JSON.stringify(updated));
+    }
+    setDraft({ title: "", date: selectedDate, time: "", detail: "", icon: "📌" });
     setAddingEvent(false);
     setEditingEventId(null);
   };
   const editEvent = (event) => {
-    setDraft({ title: event.title || "", time: event.time || "", detail: event.detail || "", icon: event.icon || "📌" });
+    setDraft({ title: event.title || "", date: event.date || selectedDate, time: event.time || "", detail: event.detail || "", icon: event.icon || "📌" });
     setEditingEventId(event.id);
     setAddingEvent(true);
   };
   const deleteEvent = (event) => {
     if (!window.confirm(`Delete “${event.title}” from the calendar?`)) return;
-    const updated = customEvents.filter(item => item.id !== event.id);
-    setCustomEvents(updated);
-    localStorage.setItem("aisha-calendar-custom-events", JSON.stringify(updated));
+    if (customEvents.some(item => item.id === event.id)) {
+      const updated = customEvents.filter(item => item.id !== event.id);
+      setCustomEvents(updated);
+      localStorage.setItem("aisha-calendar-custom-events", JSON.stringify(updated));
+    } else {
+      const nextDeleted = [...deletedPresetEvents, event.id];
+      setDeletedPresetEvents(nextDeleted);
+      localStorage.setItem("aisha-calendar-deleted-events", JSON.stringify(nextDeleted));
+    }
     if (editingEventId === event.id) { setAddingEvent(false); setEditingEventId(null); setDraft({ title: "", time: "", detail: "", icon: "📌" }); }
   };
   const goToThisWeek = () => { setSelectedDate(todayKey); setMonth(new Date(today.getFullYear(), today.getMonth(), 1)); };
@@ -356,6 +381,7 @@ function Calendar() {
         {!addingEvent ? <button className="calendar-add-event" onClick={() => { setEditingEventId(null); setDraft({ title: "", time: "", detail: "", icon: "📌" }); setAddingEvent(true); }}><span>＋</span> Add another event</button> : <div className="calendar-add-form">
           <h3>{editingEventId !== null ? "✏️ Edit event" : "＋ New event"}</h3>
           <label>Event name<input autoFocus value={draft.title} onChange={event => setDraft(old => ({ ...old, title: event.target.value }))} placeholder="What are we doing?" /></label>
+          <label>Date<input type="date" value={draft.date || selectedDate} onChange={event => setDraft(old => ({ ...old, date: event.target.value }))} /></label>
           <label>Time<input value={draft.time} onChange={event => setDraft(old => ({ ...old, time: event.target.value }))} placeholder="e.g. 10:00 AM or All day" /></label>
           <label>Details<textarea rows="2" value={draft.detail} onChange={event => setDraft(old => ({ ...old, detail: event.target.value }))} placeholder="Add a note (optional)" /></label>
           <label>Icon<select value={draft.icon} onChange={event => setDraft(old => ({ ...old, icon: event.target.value }))}>{["📌","🎉","🎒","🏫","🦷","🎨","⚽","🎵","🍽️","🎄","🤝","🚗","🏊","♟️"].map(icon => <option key={icon}>{icon}</option>)}</select></label>
