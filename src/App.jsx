@@ -339,7 +339,7 @@ function Calendar() {
       setDeletedPresetEvents(nextDeleted);
       localStorage.setItem("aisha-calendar-deleted-events", JSON.stringify(nextDeleted));
     }
-    if (editingEventId === event.id) { setAddingEvent(false); setEditingEventId(null); setDraft({ title: "", time: "", detail: "", icon: "📌" }); }
+    if (editingEventId === event.id) { setAddingEvent(false); setEditingEventId(null); setDraft({ title: "", date: selectedDate, time: "", detail: "", icon: "📌" }); }
   };
   const goToThisWeek = () => { setSelectedDate(todayKey); setMonth(new Date(today.getFullYear(), today.getMonth(), 1)); };
   return <>
@@ -376,16 +376,16 @@ function Calendar() {
       <section className="calendar-day-modal" role="dialog" aria-modal="true" aria-labelledby="calendar-modal-title">
         <div className="calendar-modal-heading"><div><p className="eyebrow">DAY DETAILS</p><h2 id="calendar-modal-title">{selected.toLocaleDateString("en-US", { weekday: "long", day: "numeric", month: "long", year: "numeric" })}</h2></div><button className="calendar-modal-close" onClick={closeDay} aria-label="Close day details">×</button></div>
         <div className="calendar-modal-events">
-          {selectedEvents.length ? selectedEvents.map((event,index) => <article className="calendar-event-card" key={event.id || event.title + index}><span>{event.icon}</span><div style={{flex:1,minWidth:0}}><b>{event.title}</b><small>{event.time}</small>{event.detail && <p>{event.detail}</p>}</div>{event.color === "custom" && <div style={{display:"flex",gap:6,flexShrink:0}}><button type="button" className="secondary-button" onClick={() => editEvent(event)} aria-label={`Edit ${event.title}`}>✏️</button><button type="button" className="secondary-button" onClick={() => deleteEvent(event)} aria-label={`Delete ${event.title}`}>🗑️</button></div>}</article>) : <p className="calendar-empty-note">No plans yet. Add something to this day!</p>}
+          {selectedEvents.length ? selectedEvents.map((event,index) => <article className="calendar-event-card" key={event.id || event.title + index}><span>{event.icon}</span><div style={{flex:1,minWidth:0}}><b>{event.title}</b><small>{event.time}</small>{event.detail && <p>{event.detail}</p>}</div><div style={{display:"flex",gap:6,flexShrink:0}}><button type="button" className="secondary-button" onClick={() => editEvent(event)} aria-label={`Edit ${event.title}`}>✏️</button><button type="button" className="secondary-button" onClick={() => deleteEvent(event)} aria-label={`Delete ${event.title}`}>🗑️</button></div></article>) : <p className="calendar-empty-note">No plans yet. Add something to this day!</p>}
         </div>
-        {!addingEvent ? <button className="calendar-add-event" onClick={() => { setEditingEventId(null); setDraft({ title: "", time: "", detail: "", icon: "📌" }); setAddingEvent(true); }}><span>＋</span> Add another event</button> : <div className="calendar-add-form">
+        {!addingEvent ? <button className="calendar-add-event" onClick={() => { setEditingEventId(null); setDraft({ title: "", date: selectedDate, time: "", detail: "", icon: "📌" }); setAddingEvent(true); }}><span>＋</span> Add another event</button> : <div className="calendar-add-form">
           <h3>{editingEventId !== null ? "✏️ Edit event" : "＋ New event"}</h3>
           <label>Event name<input autoFocus value={draft.title} onChange={event => setDraft(old => ({ ...old, title: event.target.value }))} placeholder="What are we doing?" /></label>
           <label>Date<input type="date" value={draft.date || selectedDate} onChange={event => setDraft(old => ({ ...old, date: event.target.value }))} /></label>
           <label>Time<input value={draft.time} onChange={event => setDraft(old => ({ ...old, time: event.target.value }))} placeholder="e.g. 10:00 AM or All day" /></label>
           <label>Details<textarea rows="2" value={draft.detail} onChange={event => setDraft(old => ({ ...old, detail: event.target.value }))} placeholder="Add a note (optional)" /></label>
           <label>Icon<select value={draft.icon} onChange={event => setDraft(old => ({ ...old, icon: event.target.value }))}>{["📌","🎉","🎒","🏫","🦷","🎨","⚽","🎵","🍽️","🎄","🤝","🚗","🏊","♟️"].map(icon => <option key={icon}>{icon}</option>)}</select></label>
-          <div className="calendar-form-actions"><button className="secondary-button" onClick={() => { setAddingEvent(false); setEditingEventId(null); setDraft({ title: "", time: "", detail: "", icon: "📌" }); }}>Cancel</button><button className="primary-button" onClick={saveEvent} disabled={!draft.title.trim()}>{editingEventId !== null ? "Save changes ✓" : "Save event ✓"}</button></div>
+          <div className="calendar-form-actions"><button className="secondary-button" onClick={() => { setAddingEvent(false); setEditingEventId(null); setDraft({ title: "", date: selectedDate, time: "", detail: "", icon: "📌" }); }}>Cancel</button><button className="primary-button" onClick={saveEvent} disabled={!draft.title.trim()}>{editingEventId !== null ? "Save changes ✓" : "Save event ✓"}</button></div>
         </div>}
       </section>
     </div>}
